@@ -339,7 +339,6 @@ machines:
   - 02c02200-f403-11ef-9372-70f446672600
   - 03000200-0400-0500-0006-000700080009
   - 1006b91a-ecbf-11ea-aed4-046ba1ee3700
-  - 5f0cd701-0784-4fcc-8e52-3b3304049972
   - da507021-8912-4337-86a3-94a05bd1cf05
 ---
 kind: Machine
@@ -454,33 +453,6 @@ patches:
                 driver: virtio*
                 hardwareAddr: 00:16:3e:9c:01:27
               dhcp: true
----
-kind: Machine
-name: 5f0cd701-0784-4fcc-8e52-3b3304049972
-patches:
-  - idOverride: 400-cm-5f0cd701-0784-4fcc-8e52-3b3304049972
-    annotations:
-      name: ""
-    inline:
-      machine:
-        network:
-          hostname: weyma-talos-testw05
-          interfaces:
-            - deviceSelector:
-                hardwareAddr: 00:16:3e:b3:dd:f8
-              dhcp: true
-            - deviceSelector:
-                hardwareAddr: 00:16:3e:e5:79:0a
-              dhcp: true
-              mtu: 9000
-            - deviceSelector:
-                hardwareAddr: 00:16:3e:6b:1c:1d
-              dhcp: false
-            - bridge:
-                interfaces:
-                  - enx00163e6b1c1d
-              dhcp: false
-              interface: br0
 ---
 kind: Machine
 systemExtensions:
